@@ -1,0 +1,21 @@
+flowchart TD
+    S[Start] --> V{User Type}
+    V -->|Public| P1[Open Public Portal]
+    P1 --> P2[Browse Published Exhibitions]
+    P2 --> P3[View Public Artifact Records]
+    V -->|Staff| L[Login with JWT]
+    L --> D[Dashboard]
+    D --> C[Create/Update Artifact Record]
+    C --> U[Upload Image/Document]
+    U --> AI[Run AI Assistive Analysis]
+    U --> OCR[Run OCR Extraction]
+    C --> PR[Add Provenance/Acquisition]
+    C --> CO[Conservation Assessment/Task]
+    C --> EX[Curate Exhibition]
+    EX --> PUB[Publish Exhibition]
+    D --> RS[Research Projects/Notes]
+    AI --> RV[Expert Review & Verification]
+    OCR --> RV
+    RV --> SV[Save Trusted Metadata]
+    SV --> AL[Audit Log Recorded]
+    PUB --> P2

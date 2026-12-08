@@ -1,0 +1,16 @@
+flowchart LR
+    U[User] -->|form input / file upload| FE[Frontend]
+    FE -->|REST + JWT| API[DRF API]
+    API --> VAL[Validate Auth/Role/File]
+    VAL -->|metadata| DB[(Database)]
+    VAL -->|images/docs| FS[(Media Storage)]
+    API --> AI[AI Heuristic Analysis]
+    FS --> AI
+    AI -->|features/suggestion/warnings| API
+    API --> OCR[OCR Service]
+    FS --> OCR
+    OCR -->|text/summary/warnings| API
+    API --> AUD[(Audit Log)]
+    DB --> API
+    API -->|JSON response| FE
+    FE -->|UI/rendered insights| U

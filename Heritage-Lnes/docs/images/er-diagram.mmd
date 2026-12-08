@@ -1,0 +1,25 @@
+erDiagram
+    INSTITUTION ||--o{ DEPARTMENT : has
+    INSTITUTION ||--o{ COLLECTION : owns
+    INSTITUTION ||--o{ ARTIFACT : holds
+    INSTITUTION ||--o{ EXHIBITION : hosts
+    DEPARTMENT ||--o{ COLLECTION : manages
+    COLLECTION ||--o{ ARTIFACT : groups
+    ARTIFACT_CATEGORY ||--o{ ARTIFACT : classifies
+    USER ||--o{ ARTIFACT : creates
+    ARTIFACT ||--o{ ARTIFACT_IMAGE : has
+    ARTIFACT ||--o{ ARTIFACT_DOCUMENT : has
+    ARTIFACT ||--o{ OCR_JOB : processed_by
+    ARTIFACT ||--o{ AI_CLASSIFICATION_RESULT : analyzed_by
+    ARTIFACT ||--o{ PROVENANCE_RECORD : traced_by
+    ARTIFACT ||--o| ACQUISITION_RECORD : acquired_by
+    ARTIFACT ||--o{ CONSERVATION_ASSESSMENT : assessed_by
+    CONSERVATION_ASSESSMENT ||--o{ RESTORATION_TASK : generates
+    ARTIFACT ||--o{ RESTORATION_TASK : receives
+    RESTORATION_TASK ||--o{ RESTORATION_IMAGE : documents
+    EXHIBITION ||--o{ EXHIBITION_ARTIFACT : includes
+    ARTIFACT ||--o{ EXHIBITION_ARTIFACT : displayed_in
+    USER ||--o{ RESEARCH_PROJECT : owns
+    RESEARCH_PROJECT ||--o{ RESEARCH_NOTE : contains
+    RESEARCH_PROJECT }o--o{ ARTIFACT : references
+    USER ||--o{ AUDIT_LOG : triggers

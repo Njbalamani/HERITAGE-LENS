@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor User as Curator
+    participant FE as React Frontend
+    participant API as Django API
+    participant AI as AI Engine
+    participant DB as Database
+    participant FS as Media Storage
+    participant AUD as AuditLog
+
+    User->>FE: Upload artifact image & submit
+    FE->>API: POST /api/ai/classifications/analyze-upload/ (JWT)
+    API->>API: Authenticate + validate file
+    API->>FS: Store uploaded image
+    API->>DB: Create AIClassificationResult (pending)
+    API->>AI: analyze_image(path)
+    AI-->>API: features + suggestion + warnings
+    API->>DB: Update result (completed/not_configured)
+    API->>AUD: Record mutating action
+    API-->>FE: JSON result
+    FE-->>User: Show suggestion + "expert verification required"

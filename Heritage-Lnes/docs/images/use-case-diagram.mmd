@@ -1,0 +1,37 @@
+flowchart LR
+    Admin((Admin))
+    Curator((Curator/Archivist))
+    Conservator((Conservator))
+    Researcher((Researcher))
+    Public((Public Visitor))
+
+    subgraph HeritageLens
+      UC1([Manage Users & Institutions])
+      UC2([Catalog Artifacts])
+      UC3([Upload Media/Documents])
+      UC4([Run AI Assistive Classification])
+      UC5([Run OCR Digitization])
+      UC6([Manage Provenance & Acquisition])
+      UC7([Manage Conservation & Restoration])
+      UC8([Curate/Publish Exhibitions])
+      UC9([Manage Research Projects/Notes])
+      UC10([View Dashboard Analytics])
+      UC11([View Audit Logs])
+      UC12([Browse Public Portal])
+    end
+
+    Admin --> UC1
+    Admin --> UC11
+    Admin --> UC10
+    Curator --> UC2
+    Curator --> UC3
+    Curator --> UC4
+    Curator --> UC5
+    Curator --> UC6
+    Curator --> UC8
+    Curator --> UC10
+    Conservator --> UC7
+    Conservator --> UC2
+    Researcher --> UC9
+    Researcher --> UC2
+    Public --> UC12

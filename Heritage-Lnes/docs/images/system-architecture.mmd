@@ -1,0 +1,43 @@
+flowchart LR
+    subgraph Users
+      A1[Admin/Curator/Archivist]
+      A2[Researcher/Conservator]
+      A3[Public Visitor]
+    end
+    subgraph Frontend[React + Vite + TypeScript]
+      FE[SPA Pages\nDashboard/Catalog/AI/OCR/Provenance\nConservation/Exhibitions/Research]
+    end
+    subgraph Backend[Django + DRF]
+      API[REST API + JWT]
+      AUTH[Accounts & Roles]
+      CAT[Catalog & Institutions]
+      OPS[Provenance/Conservation/Exhibitions/Research]
+      ANA[Analytics]
+      AUD[Audit Middleware/Logs]
+      AIS[AI Engine\nPillow/ImageStat heuristic]
+      OCRS[OCR Service\npytesseract/pdf2image]
+    end
+    DB[(SQLite/PostgreSQL)]
+    MEDIA[(Media Storage)]
+    EXT[(Optional Tesseract/Poppler)]
+
+    A1 --> FE
+    A2 --> FE
+    A3 --> FE
+    FE -->|HTTPS/JSON + JWT| API
+    API --> AUTH
+    API --> CAT
+    API --> OPS
+    API --> ANA
+    API --> AUD
+    API --> AIS
+    API --> OCRS
+    AUTH --> DB
+    CAT --> DB
+    OPS --> DB
+    ANA --> DB
+    AUD --> DB
+    AIS --> MEDIA
+    OCRS --> MEDIA
+    CAT --> MEDIA
+    OCRS --> EXT

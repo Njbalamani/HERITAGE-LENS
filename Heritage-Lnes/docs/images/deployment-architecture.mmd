@@ -1,0 +1,10 @@
+flowchart TB
+    UserBrowser[User Browser] -->|HTTPS| CDN[Static Hosting / CDN\nFrontend dist]
+    UserBrowser -->|HTTPS /api| RP[Reverse Proxy / Nginx]
+    RP --> GUNICORN[Gunicorn / Django App]
+    GUNICORN --> DB[(PostgreSQL)]
+    GUNICORN --> MEDIA[(Media/Object Storage)]
+    GUNICORN --> REDIS[(Redis - optional)]
+    REDIS --> WORKER[Celery Worker - optional]
+    GUNICORN --> OCR[Tesseract/Poppler runtime optional]
+    GUNICORN --> LOGS[Audit/App Logs]

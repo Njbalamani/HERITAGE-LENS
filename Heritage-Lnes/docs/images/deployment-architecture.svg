@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
+  <defs><style>@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&amp;display=swap');</style></defs>
+  <rect width="100%" height="100%" fill="#F7F3EA"/>
+  <text x="60" y="52" font-family="Georgia, serif" font-size="34" fill="#1F1D1A">HeritageLens Deployment Architecture</text>
+  <text x="60" y="78" font-family="Arial, sans-serif" font-size="14" fill="#6A655D">Production-oriented deployment layout</text>
+  <g>
+  <rect x="60" y="90" rx="14" ry="14" width="280" height="72" fill="#FBF8F2" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="200" y="132" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">User Browser</text>
+</g>
+<g>
+  <rect x="380" y="90" rx="14" ry="14" width="280" height="72" fill="#F1EBDD" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="520" y="132" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">CDN/Static Frontend</text>
+</g>
+<g>
+  <rect x="700" y="90" rx="14" ry="14" width="280" height="72" fill="#F1EBDD" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="840" y="132" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">Nginx Reverse Proxy</text>
+</g>
+<g>
+  <rect x="60" y="200" rx="14" ry="14" width="280" height="72" fill="#EFE6D2" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="200" y="242" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">Gunicorn + Django API</text>
+</g>
+<g>
+  <rect x="380" y="200" rx="14" ry="14" width="280" height="72" fill="#F6F1E7" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="520" y="242" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">PostgreSQL Database</text>
+</g>
+<g>
+  <rect x="700" y="200" rx="14" ry="14" width="280" height="72" fill="#F6F1E7" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="840" y="242" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">Media/Object Storage</text>
+</g>
+<g>
+  <rect x="60" y="310" rx="14" ry="14" width="280" height="72" fill="#F1EBDD" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="200" y="352" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">Redis (optional)</text>
+</g>
+<g>
+  <rect x="380" y="310" rx="14" ry="14" width="280" height="72" fill="#F1EBDD" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="520" y="352" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">Celery Worker (optional)</text>
+</g>
+<g>
+  <rect x="700" y="310" rx="14" ry="14" width="280" height="72" fill="#EFE6D2" stroke="#B89A5B" stroke-width="1.5"/>
+  <text x="840" y="352" font-family="Georgia, serif" font-size="18" fill="#1F1D1A" text-anchor="middle">Tesseract/Poppler Runtime</text>
+</g>
+  <text x="60" y="450" font-family="Arial, sans-serif" font-size="12" fill="#6A655D">HeritageLens ? N J Bala Manikantan (MIT)</text>
+</svg>
